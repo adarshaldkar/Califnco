@@ -10,7 +10,7 @@
 - [x] **Vercel Production Admin:** Deployed live to https://aquapure-admin-nine.vercel.app with all 20 config/secret runtime env vars (`production` & `preview`), verified public `/login` (`HTTP 200`) and auth-enforced API JSON responses.
 - [ ] **Installable Release APK:** Built `mobile/build/app/outputs/flutter-apk/app-release.apk` (`55.5 MB`, pointed at `https://aquapure-admin-nine.vercel.app`); next install on physical Android phone and verify Customer login, Dealer login, FCM FID registration, OpenStreetMap picker, and Razorpay Test Mode checkout.
 - [ ] **Live Notifications:** Confirmed physical Android FCM push + EmailJS email + TextBee SMS arrival on a real test order.
-- [ ] **Daily AI Automation:** Docker Desktop + `automation/docker-compose.yml` running (`TZ=Asia/Kolkata`), `daily-instagram-product.json` published/active, genuine scheduled execution log captured, and live Instagram feed post (AI image + caption + hashtags) visible.
+- [x] **Daily AI Automation:** Docker Desktop + `automation/docker-compose.yml` running (`TZ=Asia/Kolkata`), `LPOzZTmgr8L6IwXP` published active (`0 9 * * *`), genuine `15:59 IST` scheduled execution logged (`marketingRuns/2026-12-20-IST` `state: PUBLISHED`, `AQP-DSP-001`), and live Instagram feed post verified at https://www.instagram.com/p/DhKsOb1jNUX/.
 
 ---
 

@@ -111,7 +111,10 @@ export async function claimDailyMarketingRun(params?: {
         };
       }
 
-      // Resume existing run for today with a fresh lease token
+      // Resume existing run for today with a fresh lease token (reads before writes)
+      const productSnap = await tx.get(db.collection("products").doc(String(run.sku)));
+      const p = productSnap.data() ?? {};
+
       const nextAttempt = Number(run.attempts ?? 1) + 1;
       tx.update(runRef, {
         leaseToken,
@@ -119,9 +122,6 @@ export async function claimDailyMarketingRun(params?: {
         attempts: nextAttempt,
         updatedAt: FieldValue.serverTimestamp(),
       });
-
-      const productSnap = await tx.get(db.collection("products").doc(String(run.sku)));
-      const p = productSnap.data() ?? {};
 
       return {
         claimed: true,

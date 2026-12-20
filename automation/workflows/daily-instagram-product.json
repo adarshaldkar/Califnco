@@ -194,10 +194,6 @@
               "value": "aquapure/daily-posts"
             },
             {
-              "name": "format",
-              "value": "jpg"
-            },
-            {
               "name": "public_id",
               "value": "={{ $('Validate AI Output (3-5 Tags)').first().json.dateKey + '-' + $('Validate AI Output (3-5 Tags)').first().json.sku.toLowerCase() }}"
             }
@@ -363,7 +359,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const prev = $('Init Upload-Post Poll').first().json;\nconst nextAttempt = ($json.pollAttempt ?? prev.pollAttempt ?? 0) + 1;\nconst status = String($json.status || 'pending').toLowerCase();\nconst ig = $json.results?.instagram || {};\nlet decision = 'RETRY';\nif (status === 'completed') {\n  decision = ig.success === false ? 'FAIL' : 'READY';\n} else if (status === 'failed' || status === 'error') {\n  decision = 'FAIL';\n} else if (nextAttempt >= 8) {\n  decision = 'TIMEOUT';\n}\nreturn [{\n  json: {\n    requestId: prev.requestId,\n    status,\n    pollAttempt: nextAttempt,\n    decision,\n    mediaId: String(ig.container_id || prev.requestId || ''),\n    permalink: String(ig.url || '')\n  }\n}];"
+        "jsCode": "const prev = $('Init Upload-Post Poll').first().json;\nconst nextAttempt = ($json.pollAttempt ?? prev.pollAttempt ?? 0) + 1;\nconst status = String($json.status || 'pending').toLowerCase();\nconst ig = Array.isArray($json.results) ? ($json.results.find((r) => r.platform === 'instagram') || $json.results[0] || {}) : ($json.results?.instagram || {});\nlet decision = 'RETRY';\nif (status === 'completed') {\n  decision = ig.success === false ? 'FAIL' : 'READY';\n} else if (status === 'failed' || status === 'error') {\n  decision = 'FAIL';\n} else if (nextAttempt >= 8) {\n  decision = 'TIMEOUT';\n}\nreturn [{\n  json: {\n    requestId: prev.requestId,\n    status,\n    pollAttempt: nextAttempt,\n    decision,\n    mediaId: String(ig.platform_post_id || ig.container_id || prev.requestId || ''),\n    permalink: String(ig.post_url || ig.url || '')\n  }\n}];"
       },
       "id": "ig-eval-poll-16",
       "name": "Evaluate Upload-Post Status",

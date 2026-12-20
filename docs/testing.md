@@ -90,8 +90,12 @@ In our build session, Phase 4 (`15` Vitest + `7` Flutter + `7` Rules = `29`) ran
 
   - **Firebase Rules & Indexes Deploy (`spark-d2dc0`):** `firebase deploy --only firestore:rules,firestore:indexes --project spark-d2dc0` compiled and released `firestore.rules` & `firestore.indexes.json` cleanly (`Deploy complete!`).
 
+  - **Scheduled `n8n` → Instagram Live Run (Verified 20 Dec 2026, `15:59 IST`):**
+    - `LPOzZTmgr8L6IwXP` (`aquapure-n8n`, `TZ=Asia/Kolkata`) fired automatically on schedule without manual Execute, claimed `AQP-DSP-001` (`marketingRuns/2026-12-20-IST`), generated Groq caption + 5 hashtags + Cloudflare FLUX image (`153,078` bytes), uploaded to Cloudinary (`https://res.cloudinary.com/dbcgomz4l/image/upload/v1797762564/aquapure/daily-posts/2026-12-20-IST-aqp-dsp-001.jpg`), and published live via Upload-Post (`status: "completed"`, `platform_post_id: "18062230691572642"`, `post_url: https://www.instagram.com/p/DhKsOb1jNUX/`). Restored cron to `0 9 * * *` and republished `LPOzZTmgr8L6IwXP`.
+    - Also fixed Firestore transaction read-before-write ordering in `admin/src/server/services/marketing.service.ts` during lease resume, removed disallowed `format=jpg` on unsigned Cloudinary uploads, and updated `Evaluate Upload-Post Status` to support array `results`.
+
 ---
 
 ## 4. Outstanding Live External Gates (Explicitly Pending)
-1. **Phone APK Install + Live Razorpay Capture + Push/SMS End-to-End:** Connect physical Android phone via USB (`adb`), install `mobile/build/app/outputs/flutter-apk/app-release.apk`, configure Razorpay Webhook secret (`https://aquapure-admin-nine.vercel.app/api/payments/webhook`), verify real Razorpay test-card capture + FCM FID push + EmailJS + TextBee arrival + 3-way live sync.
-2. **Cloudflare IP Filter & Scheduled `n8n` → Instagram Proof (`25 pts`):** Remove Client IP Address Filtering on Cloudflare token (`117.196.144.162` returned `401`), schedule `LPOzZTmgr8L6IwXP` near-future IST cron without manual click, and confirm live Instagram post on `@adarshaldkar_14` + `marketingRuns` Firestore doc.
+1. **Phone APK Install + Live Razorpay Capture + Push/SMS End-to-End:** Connect physical Android phone via USB (`adb`), install `mobile/build/app/outputs/flutter-apk/app-release.apk`, optionally configure Razorpay Webhook secret (`https://aquapure-admin-nine.vercel.app/api/payments/webhook`), verify real Razorpay test-card capture + FCM FID push + EmailJS + TextBee arrival + 3-way live sync.
+2. **Phase 8 Screen Recordings & Phase 9 Submission:** Record App (`Customer + Dealer + Admin + live sync`) and AI Automation (`n8n scheduled run + Instagram post`), push clean Git `main` to GitHub, upload MP4s + APK to Google Drive (*"Anyone with the link can view"*), and submit the Round 1 Google Form.
