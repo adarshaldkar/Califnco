@@ -1,0 +1,114 @@
+{
+  "name": "AquaPure Daily WhatsApp Status (WAHA Bonus)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "15 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "waha-cron-1",
+      "name": "Daily 09:15 IST Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AQUAPURE_ADMIN_BASE_URL + '/api/internal/marketing/claim' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.INTERNAL_MARKETING_SECRET }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"allowReuseArtifacts\":true}"
+      },
+      "id": "waha-fetch-2",
+      "name": "Fetch Today Published Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 220]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.state }}",
+              "value2": "PUBLISHED"
+            },
+            {
+              "value1": "={{ $json.imageUrl || '' }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "id": "waha-if-pub-3",
+      "name": "IF Today Post Published",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.WAHA_BASE_URL || 'http://host.docker.internal:3001') + '/api/default/status/image' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "={{ $env.WAHA_API_KEY || 'aquapure-local-waha-key' }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ file: { mimetype: 'image/jpeg', url: $json.imageUrl }, caption: [$json.caption, Array.isArray($json.hashtags) ? $json.hashtags.join(' ') : ''].filter(Boolean).join('\\n\\n') }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "waha-status-4",
+      "name": "Post WhatsApp Image Status (WAHA)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 200]
+    }
+  ],
+  "connections": {
+    "Daily 09:15 IST Trigger": {
+      "main": [[{ "node": "Fetch Today Published Run", "type": "main", "index": 0 }]]
+    },
+    "Fetch Today Published Run": {
+      "main": [[{ "node": "IF Today Post Published", "type": "main", "index": 0 }]]
+    },
+    "IF Today Post Published": {
+      "main": [[{ "node": "Post WhatsApp Image Status (WAHA)", "type": "main", "index": 0 }], []]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Kolkata"
+  }
+}

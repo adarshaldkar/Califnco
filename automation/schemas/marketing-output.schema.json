@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["caption", "hashtags", "imagePrompt", "altText"],
+  "properties": {
+    "caption": { "type": "string", "minLength": 20, "maxLength": 1800 },
+    "hashtags": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": { "type": "string", "pattern": "^#[a-zA-Z0-9_]{2,40}$" }
+    },
+    "imagePrompt": { "type": "string", "minLength": 20, "maxLength": 600 },
+    "altText": { "type": "string", "minLength": 10, "maxLength": 300 }
+  }
+}

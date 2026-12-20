@@ -1,0 +1,157 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function hasUserDoc() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function currentUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isActiveAdmin() {
+      return hasUserDoc() &&
+        currentUserData().role == 'admin' &&
+        currentUserData().status == 'active';
+    }
+
+    function isApprovedDealer() {
+      return hasUserDoc() &&
+        currentUserData().role == 'dealer' &&
+        currentUserData().status == 'active';
+    }
+
+    function validAddressPayload(data) {
+      return data.keys().hasOnly([
+          'label',
+          'recipient',
+          'phone',
+          'line1',
+          'city',
+          'state',
+          'pin',
+          'latitude',
+          'longitude',
+          'isDefault',
+          'updatedAt'
+        ]) &&
+        data.label is string && data.label.size() >= 1 && data.label.size() <= 40 &&
+        data.recipient is string && data.recipient.size() >= 2 && data.recipient.size() <= 80 &&
+        data.phone is string && data.phone.matches('^\\+?[0-9]{10,15}$') &&
+        data.line1 is string && data.line1.size() >= 5 && data.line1.size() <= 200 &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 60 &&
+        data.state is string && data.state.size() >= 2 && data.state.size() <= 60 &&
+        data.pin is string && data.pin.matches('^[1-9][0-9]{5}$') &&
+        data.latitude is number && data.latitude >= -90 && data.latitude <= 90 &&
+        data.longitude is number && data.longitude >= -180 && data.longitude <= 180 &&
+        data.isDefault is bool;
+    }
+
+    // User profile: owner can read own profile; admin can read users.
+    // All writes (including role/status/profile edits) are server-mediated via Admin SDK.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isActiveAdmin();
+      allow write: if false;
+
+      match /addresses/{addressId} {
+        allow read: if isOwner(uid) || isActiveAdmin();
+        allow create, update: if isOwner(uid) && validAddressPayload(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+
+      match /devices/{tokenId} {
+        allow read, write: if false;
+      }
+    }
+
+    // Dealer applications: owner reads own application; admin reads all; server-only writes.
+    match /dealerApplications/{uid} {
+      allow read: if isOwner(uid) || isActiveAdmin();
+      allow write: if false;
+    }
+
+    // Public/authenticated catalog: only active products for non-admins; server-only writes.
+    match /products/{sku} {
+      allow read: if isSignedIn() && (resource.data.active == true || isActiveAdmin());
+      allow write: if false;
+    }
+
+    // Protected wholesale prices: strictly approved active dealers or active admins only.
+    match /wholesalePrices/{sku} {
+      allow read: if isApprovedDealer() || isActiveAdmin();
+      allow write: if false;
+    }
+
+    // Checkout sessions: buyer reads own session; admin reads all; server-only writes.
+    match /checkoutSessions/{checkoutId} {
+      allow read: if (isSignedIn() && resource.data.buyerUid == request.auth.uid) || isActiveAdmin();
+      allow write: if false;
+    }
+
+    // Orders: buyer reads own orders; admin reads all; server-only writes.
+    match /orders/{orderId} {
+      allow read: if (isSignedIn() && resource.data.buyerUid == request.auth.uid) || isActiveAdmin();
+      allow write: if false;
+    }
+
+    // Service bookings: buyer reads own tickets; admin reads all; server-only writes.
+    // Private admin notes live in a subcollection unreadable by customers.
+    match /serviceBookings/{bookingId} {
+      allow read: if (isSignedIn() && resource.data.buyerUid == request.auth.uid) || isActiveAdmin();
+      allow write: if false;
+
+      match /adminNotes/{noteId} {
+        allow read: if isActiveAdmin();
+        allow write: if false;
+      }
+    }
+
+    // Referrals: owner reads own code/attribution; admin reads all; server-only writes.
+    match /referrals/{code} {
+      allow read: if (isSignedIn() && resource.data.ownerUid == request.auth.uid) || isActiveAdmin();
+      allow write: if false;
+    }
+
+    // Sensitive internal collections: admin read only; server-only writes.
+    match /idempotencyClaims/{claimId} {
+      allow read: if isActiveAdmin();
+      allow write: if false;
+    }
+
+    match /paymentClaims/{paymentId} {
+      allow read: if isActiveAdmin();
+      allow write: if false;
+    }
+
+    match /notificationJobs/{jobId} {
+      allow read: if isActiveAdmin();
+      allow write: if false;
+    }
+
+    match /marketingRuns/{dateKey} {
+      allow read: if isActiveAdmin();
+      allow write: if false;
+    }
+
+    match /auditEvents/{eventId} {
+      allow read: if isActiveAdmin();
+      allow write: if false;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

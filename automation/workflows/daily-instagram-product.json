@@ -1,0 +1,531 @@
+{
+  "name": "AquaPure Daily Instagram Product Publisher",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "ig-schedule-1",
+      "name": "Daily 09:00 IST Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [120, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AQUAPURE_ADMIN_BASE_URL + '/api/internal/marketing/claim' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.INTERNAL_MARKETING_SECRET }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{ \"allowReuseArtifacts\": true }",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "ig-claim-2",
+      "name": "Claim Daily Product",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [340, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.claimed }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "ig-if-claimed-3",
+      "name": "IF Claimed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [560, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.GROQ_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $env.GROQ_MODEL || 'openai/gpt-oss-120b', response_format: { type: 'json_object' }, temperature: 0.4, messages: [ { role: 'system', content: 'Write an Instagram feed post for AquaPure Commerce using ONLY supplied product facts. Never invent prices, discounts, certifications, or health claims. Return JSON only with keys: caption (string), hashtags (3-5 relevant unique #tags array), imagePrompt (clean studio product photo prompt without text/logos), altText (string).' }, { role: 'user', content: 'SKU: ' + $json.product.sku + ' | Name: ' + $json.product.name + ' | Category: ' + $json.product.category + ' | Description: ' + $json.product.description + ' | Visual Traits: ' + $json.product.imageVisualNotes + ' | Specs: ' + JSON.stringify($json.product.specifications) } ] }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "ig-groq-4",
+      "name": "Groq Structured Caption",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [780, 220]
+    },
+    {
+      "parameters": {
+        "jsCode": "const claim = $('Claim Daily Product').first().json;\nconst rawContent = $json.choices?.[0]?.message?.content;\nif (!rawContent) throw new Error('Groq returned empty caption response.');\nconst parsed = JSON.parse(rawContent);\nif (!parsed.caption || String(parsed.caption).trim().length < 20) {\n  throw new Error('Caption too short or missing.');\n}\nconst rawTags = Array.isArray(parsed.hashtags) ? parsed.hashtags : [];\nconst seen = new Set();\nconst tags = [];\nfor (const t of rawTags) {\n  if (typeof t !== 'string' || !/^#[a-zA-Z0-9_]{2,40}$/.test(t.trim())) continue;\n  const k = t.trim().toLowerCase();\n  if (!seen.has(k)) { seen.add(k); tags.push(t.trim()); }\n}\nif (tags.length < 3 || tags.length > 5) {\n  throw new Error('Expected 3 to 5 unique valid hashtags, got ' + tags.length);\n}\nconst forbidden = /\\b(100%\\s*pure|100%\\s*bacteria|who\\s*certified|iso\\s*certified|fda\\s*approved|cures?|50%\\s*off|flat\\s*\\d+%\\s*discount|free\\s*shipping|guaranteed\\s*health)\\b/i;\nconst supplied = JSON.stringify(claim.product).toLowerCase();\nconst match = (parsed.caption + ' ' + (parsed.altText || '')).match(forbidden);\nif (match && !supplied.includes(match[0].toLowerCase())) {\n  throw new Error('Rejected unverified claim in AI output: ' + match[0]);\n}\nreturn [{\n  json: {\n    dateKey: claim.dateKey,\n    leaseToken: claim.leaseToken,\n    sku: claim.product.sku,\n    caption: parsed.caption.trim(),\n    hashtags: tags,\n    fullCaption: parsed.caption.trim() + '\\n\\n' + tags.join(' '),\n    imagePrompt: parsed.imagePrompt || ('Clean studio photograph of ' + claim.product.imageVisualNotes + ', centered, neutral aqua-white backdrop, no text, no logos'),\n    altText: parsed.altText || claim.product.name\n  }\n}];"
+      },
+      "id": "ig-validate-5",
+      "name": "Validate AI Output (3-5 Tags)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1000, 220]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $env.AQUAPURE_ADMIN_BASE_URL + '/api/internal/marketing/' + $json.dateKey }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.INTERNAL_MARKETING_SECRET }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ leaseToken: $json.leaseToken, state: 'GENERATED', caption: $json.caption, hashtags: $json.hashtags, imagePrompt: $json.imagePrompt, altText: $json.altText }) }}"
+      },
+      "id": "ig-ckpt-gen-6",
+      "name": "Checkpoint GENERATED",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1220, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://api.cloudflare.com/client/v4/accounts/' + $env.CLOUDFLARE_ACCOUNT_ID + '/ai/run/' + ($env.CLOUDFLARE_IMAGE_MODEL || '@cf/black-forest-labs/flux-1-schnell') }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.CLOUDFLARE_API_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ prompt: $('Validate AI Output (3-5 Tags)').first().json.imagePrompt }) }}",
+        "options": {
+          "timeout": 40000
+        }
+      },
+      "id": "ig-cf-img-7",
+      "name": "Cloudflare FLUX Image Gen",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1440, 220]
+    },
+    {
+      "parameters": {
+        "jsCode": "const b64 = $json.result?.image;\nif (!b64) throw new Error('Missing base64 image from Cloudflare Workers AI.');\nconst buf = Buffer.from(b64, 'base64');\nif (buf.length < 10240 || buf.length > 8 * 1024 * 1024) {\n  throw new Error('Generated image byte size out of bounds: ' + buf.length);\n}\nconst isJpeg = buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;\nconst isPng = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;\nif (!isJpeg && !isPng) {\n  throw new Error('Generated binary is neither valid JPEG nor PNG.');\n}\nconst mimeType = isJpeg ? 'image/jpeg' : 'image/png';\nconst fileName = 'daily-post.' + (isJpeg ? 'jpg' : 'png');\nconst binaryData = await this.helpers.prepareBinaryData(buf, fileName, mimeType);\nreturn [{ json: $json, binary: { data: binaryData } }];"
+      },
+      "id": "ig-validate-img-8",
+      "name": "Validate Image Bytes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1660, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://api.cloudinary.com/v1_1/' + $env.CLOUDINARY_CLOUD_NAME + '/image/upload' }}",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "upload_preset",
+              "value": "={{ $env.CLOUDINARY_UNSIGNED_PRESET }}"
+            },
+            {
+              "name": "folder",
+              "value": "aquapure/daily-posts"
+            },
+            {
+              "name": "format",
+              "value": "jpg"
+            },
+            {
+              "name": "public_id",
+              "value": "={{ $('Validate AI Output (3-5 Tags)').first().json.dateKey + '-' + $('Validate AI Output (3-5 Tags)').first().json.sku.toLowerCase() }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 25000
+        }
+      },
+      "id": "ig-cloudinary-9",
+      "name": "Upload Public JPEG (Cloudinary)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1880, 220]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $env.AQUAPURE_ADMIN_BASE_URL + '/api/internal/marketing/' + $('Validate AI Output (3-5 Tags)').first().json.dateKey }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.INTERNAL_MARKETING_SECRET }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ leaseToken: $('Validate AI Output (3-5 Tags)').first().json.leaseToken, state: 'HOSTED', imageUrl: $json.secure_url }) }}"
+      },
+      "id": "ig-ckpt-host-10",
+      "name": "Checkpoint HOSTED",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2100, 220]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $env.AQUAPURE_ADMIN_BASE_URL + '/api/internal/marketing/' + $('Validate AI Output (3-5 Tags)').first().json.dateKey }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.INTERNAL_MARKETING_SECRET }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ leaseToken: $('Validate AI Output (3-5 Tags)').first().json.leaseToken, state: 'PUBLISHING' }) }}"
+      },
+      "id": "ig-ckpt-pubing-11",
+      "name": "Verify Lease & Claim PUBLISHING",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2320, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.upload-post.com/api/upload_photos",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Apikey ' + $env.UPLOAD_POST_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "user",
+              "value": "={{ $env.UPLOAD_POST_PROFILE || 'aquapure' }}"
+            },
+            {
+              "name": "platform[]",
+              "value": "instagram"
+            },
+            {
+              "name": "photos[]",
+              "value": "={{ $('Upload Public JPEG (Cloudinary)').first().json.secure_url }}"
+            },
+            {
+              "name": "title",
+              "value": "={{ $('Validate AI Output (3-5 Tags)').first().json.fullCaption }}"
+            },
+            {
+              "name": "async_upload",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 25000
+        }
+      },
+      "onError": "continueErrorOutput",
+      "id": "ig-upost-pub-12",
+      "name": "Upload-Post Publish Photo (Async)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2540, 220]
+    },
+    {
+      "parameters": {
+        "jsCode": "const requestId = $json.request_id;\nif (!requestId) {\n  throw new Error('Missing request_id from Upload-Post: ' + JSON.stringify($json));\n}\nreturn [{ json: { requestId, pollAttempt: 0 } }];"
+      },
+      "id": "ig-init-poll-13",
+      "name": "Init Upload-Post Poll",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2760, 180]
+    },
+    {
+      "parameters": {
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "id": "ig-wait-14",
+      "name": "Wait 10s Before Poll",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [2960, 180]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.upload-post.com/api/uploadposts/status?request_id=' + encodeURIComponent($json.requestId) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Apikey ' + $env.UPLOAD_POST_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "ig-poll-status-15",
+      "name": "Poll Upload-Post Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [3160, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('Init Upload-Post Poll').first().json;\nconst nextAttempt = ($json.pollAttempt ?? prev.pollAttempt ?? 0) + 1;\nconst status = String($json.status || 'pending').toLowerCase();\nconst ig = $json.results?.instagram || {};\nlet decision = 'RETRY';\nif (status === 'completed') {\n  decision = ig.success === false ? 'FAIL' : 'READY';\n} else if (status === 'failed' || status === 'error') {\n  decision = 'FAIL';\n} else if (nextAttempt >= 8) {\n  decision = 'TIMEOUT';\n}\nreturn [{\n  json: {\n    requestId: prev.requestId,\n    status,\n    pollAttempt: nextAttempt,\n    decision,\n    mediaId: String(ig.container_id || prev.requestId || ''),\n    permalink: String(ig.url || '')\n  }\n}];"
+      },
+      "id": "ig-eval-poll-16",
+      "name": "Evaluate Upload-Post Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [3380, 180]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.decision }}",
+              "value2": "READY"
+            }
+          ]
+        }
+      },
+      "id": "ig-if-ready-17",
+      "name": "IF Post Completed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [3600, 180]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.decision }}",
+              "value2": "RETRY"
+            }
+          ]
+        }
+      },
+      "id": "ig-if-retry-18",
+      "name": "IF Poll RETRY",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [3600, 380]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $env.AQUAPURE_ADMIN_BASE_URL + '/api/internal/marketing/' + $('Validate AI Output (3-5 Tags)').first().json.dateKey }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.INTERNAL_MARKETING_SECRET }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ leaseToken: $('Validate AI Output (3-5 Tags)').first().json.leaseToken, state: 'NEEDS_RECONCILIATION', lastError: 'Ambiguous or timed-out Upload-Post response (' + ($json.status || 'error') + '); inspect Instagram/Upload-Post before retry.' }) }}"
+      },
+      "id": "ig-ckpt-reconcile-19",
+      "name": "Mark NEEDS_RECONCILIATION",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [3840, 420]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $env.AQUAPURE_ADMIN_BASE_URL + '/api/internal/marketing/' + $('Validate AI Output (3-5 Tags)').first().json.dateKey }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.INTERNAL_MARKETING_SECRET }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ leaseToken: $('Validate AI Output (3-5 Tags)').first().json.leaseToken, state: 'PUBLISHED', mediaId: $json.mediaId, ...( $json.permalink ? { permalink: $json.permalink } : {} ) }) }}"
+      },
+      "id": "ig-ckpt-pub-20",
+      "name": "Checkpoint PUBLISHED (Media ID & Permalink)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [3840, 140]
+    }
+  ],
+  "connections": {
+    "Daily 09:00 IST Trigger": {
+      "main": [[{ "node": "Claim Daily Product", "type": "main", "index": 0 }]]
+    },
+    "Claim Daily Product": {
+      "main": [[{ "node": "IF Claimed", "type": "main", "index": 0 }]]
+    },
+    "IF Claimed": {
+      "main": [[{ "node": "Groq Structured Caption", "type": "main", "index": 0 }], []]
+    },
+    "Groq Structured Caption": {
+      "main": [[{ "node": "Validate AI Output (3-5 Tags)", "type": "main", "index": 0 }]]
+    },
+    "Validate AI Output (3-5 Tags)": {
+      "main": [[{ "node": "Checkpoint GENERATED", "type": "main", "index": 0 }]]
+    },
+    "Checkpoint GENERATED": {
+      "main": [[{ "node": "Cloudflare FLUX Image Gen", "type": "main", "index": 0 }]]
+    },
+    "Cloudflare FLUX Image Gen": {
+      "main": [[{ "node": "Validate Image Bytes", "type": "main", "index": 0 }]]
+    },
+    "Validate Image Bytes": {
+      "main": [[{ "node": "Upload Public JPEG (Cloudinary)", "type": "main", "index": 0 }]]
+    },
+    "Upload Public JPEG (Cloudinary)": {
+      "main": [[{ "node": "Checkpoint HOSTED", "type": "main", "index": 0 }]]
+    },
+    "Checkpoint HOSTED": {
+      "main": [[{ "node": "Verify Lease & Claim PUBLISHING", "type": "main", "index": 0 }]]
+    },
+    "Verify Lease & Claim PUBLISHING": {
+      "main": [[{ "node": "Upload-Post Publish Photo (Async)", "type": "main", "index": 0 }]]
+    },
+    "Upload-Post Publish Photo (Async)": {
+      "main": [
+        [{ "node": "Init Upload-Post Poll", "type": "main", "index": 0 }],
+        [{ "node": "Mark NEEDS_RECONCILIATION", "type": "main", "index": 0 }]
+      ]
+    },
+    "Init Upload-Post Poll": {
+      "main": [[{ "node": "Wait 10s Before Poll", "type": "main", "index": 0 }]]
+    },
+    "Wait 10s Before Poll": {
+      "main": [[{ "node": "Poll Upload-Post Status", "type": "main", "index": 0 }]]
+    },
+    "Poll Upload-Post Status": {
+      "main": [[{ "node": "Evaluate Upload-Post Status", "type": "main", "index": 0 }]]
+    },
+    "Evaluate Upload-Post Status": {
+      "main": [[{ "node": "IF Post Completed", "type": "main", "index": 0 }]]
+    },
+    "IF Post Completed": {
+      "main": [
+        [{ "node": "Checkpoint PUBLISHED (Media ID & Permalink)", "type": "main", "index": 0 }],
+        [{ "node": "IF Poll RETRY", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF Poll RETRY": {
+      "main": [
+        [{ "node": "Wait 10s Before Poll", "type": "main", "index": 0 }],
+        [{ "node": "Mark NEEDS_RECONCILIATION", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Kolkata"
+  }
+}

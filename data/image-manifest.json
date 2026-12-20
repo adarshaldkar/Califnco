@@ -1,0 +1,442 @@
+[
+  {
+    "sku": "AQP-PUR-001",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-001.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601436/aquapure/catalog/aqp-pur-001.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:43:50.548Z"
+  },
+  {
+    "sku": "AQP-DSP-001",
+    "category": "Water dispensers",
+    "localAsset": "assets/catalog/aqp-dsp-001.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601449/aquapure/catalog/aqp-dsp-001.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:03.144Z"
+  },
+  {
+    "sku": "AQP-PMP-001",
+    "category": "Pumps",
+    "localAsset": "assets/catalog/aqp-pmp-001.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601457/aquapure/catalog/aqp-pmp-001.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:10.753Z"
+  },
+  {
+    "sku": "AQP-FLT-001",
+    "category": "Filters",
+    "localAsset": "assets/catalog/aqp-flt-001.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601464/aquapure/catalog/aqp-flt-001.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:18.402Z"
+  },
+  {
+    "sku": "AQP-SPR-001",
+    "category": "Spares",
+    "localAsset": "assets/catalog/aqp-spr-001.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601473/aquapure/catalog/aqp-spr-001.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:27.770Z"
+  },
+  {
+    "sku": "AQP-PUR-002",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-002.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601437/aquapure/catalog/aqp-pur-002.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:43:51.459Z"
+  },
+  {
+    "sku": "AQP-PUR-003",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-003.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601438/aquapure/catalog/aqp-pur-003.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:43:52.267Z"
+  },
+  {
+    "sku": "AQP-PUR-004",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-004.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601439/aquapure/catalog/aqp-pur-004.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:43:53.287Z"
+  },
+  {
+    "sku": "AQP-PUR-005",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-005.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601440/aquapure/catalog/aqp-pur-005.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:43:53.960Z"
+  },
+  {
+    "sku": "AQP-PUR-006",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-006.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601440/aquapure/catalog/aqp-pur-006.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:43:55.895Z"
+  },
+  {
+    "sku": "AQP-PUR-007",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-007.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601442/aquapure/catalog/aqp-pur-007.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:43:56.679Z"
+  },
+  {
+    "sku": "AQP-PUR-008",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-008.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601443/aquapure/catalog/aqp-pur-008.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:43:57.391Z"
+  },
+  {
+    "sku": "AQP-PUR-009",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-009.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601444/aquapure/catalog/aqp-pur-009.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:43:58.171Z"
+  },
+  {
+    "sku": "AQP-PUR-010",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-010.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601445/aquapure/catalog/aqp-pur-010.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:43:58.858Z"
+  },
+  {
+    "sku": "AQP-PUR-011",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-011.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601445/aquapure/catalog/aqp-pur-011.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:43:59.607Z"
+  },
+  {
+    "sku": "AQP-PUR-012",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-012.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601446/aquapure/catalog/aqp-pur-012.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:00.336Z"
+  },
+  {
+    "sku": "AQP-PUR-013",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-013.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601447/aquapure/catalog/aqp-pur-013.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:01.135Z"
+  },
+  {
+    "sku": "AQP-PUR-014",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-014.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601448/aquapure/catalog/aqp-pur-014.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:01.829Z"
+  },
+  {
+    "sku": "AQP-PUR-015",
+    "category": "Water purifiers",
+    "localAsset": "assets/catalog/aqp-pur-015.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601448/aquapure/catalog/aqp-pur-015.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:02.499Z"
+  },
+  {
+    "sku": "AQP-DSP-002",
+    "category": "Water dispensers",
+    "localAsset": "assets/catalog/aqp-dsp-002.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601450/aquapure/catalog/aqp-dsp-002.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:04.065Z"
+  },
+  {
+    "sku": "AQP-DSP-003",
+    "category": "Water dispensers",
+    "localAsset": "assets/catalog/aqp-dsp-003.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601451/aquapure/catalog/aqp-dsp-003.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:04.739Z"
+  },
+  {
+    "sku": "AQP-DSP-004",
+    "category": "Water dispensers",
+    "localAsset": "assets/catalog/aqp-dsp-004.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601451/aquapure/catalog/aqp-dsp-004.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:05.432Z"
+  },
+  {
+    "sku": "AQP-DSP-005",
+    "category": "Water dispensers",
+    "localAsset": "assets/catalog/aqp-dsp-005.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601452/aquapure/catalog/aqp-dsp-005.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:06.184Z"
+  },
+  {
+    "sku": "AQP-DSP-006",
+    "category": "Water dispensers",
+    "localAsset": "assets/catalog/aqp-dsp-006.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601453/aquapure/catalog/aqp-dsp-006.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:06.923Z"
+  },
+  {
+    "sku": "AQP-DSP-007",
+    "category": "Water dispensers",
+    "localAsset": "assets/catalog/aqp-dsp-007.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601453/aquapure/catalog/aqp-dsp-007.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:07.710Z"
+  },
+  {
+    "sku": "AQP-DSP-008",
+    "category": "Water dispensers",
+    "localAsset": "assets/catalog/aqp-dsp-008.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601454/aquapure/catalog/aqp-dsp-008.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:08.396Z"
+  },
+  {
+    "sku": "AQP-DSP-009",
+    "category": "Water dispensers",
+    "localAsset": "assets/catalog/aqp-dsp-009.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601455/aquapure/catalog/aqp-dsp-009.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:09.204Z"
+  },
+  {
+    "sku": "AQP-DSP-010",
+    "category": "Water dispensers",
+    "localAsset": "assets/catalog/aqp-dsp-010.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601456/aquapure/catalog/aqp-dsp-010.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:10.052Z"
+  },
+  {
+    "sku": "AQP-PMP-002",
+    "category": "Pumps",
+    "localAsset": "assets/catalog/aqp-pmp-002.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601457/aquapure/catalog/aqp-pmp-002.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:11.546Z"
+  },
+  {
+    "sku": "AQP-PMP-003",
+    "category": "Pumps",
+    "localAsset": "assets/catalog/aqp-pmp-003.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601458/aquapure/catalog/aqp-pmp-003.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:12.308Z"
+  },
+  {
+    "sku": "AQP-PMP-004",
+    "category": "Pumps",
+    "localAsset": "assets/catalog/aqp-pmp-004.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601459/aquapure/catalog/aqp-pmp-004.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:12.939Z"
+  },
+  {
+    "sku": "AQP-PMP-005",
+    "category": "Pumps",
+    "localAsset": "assets/catalog/aqp-pmp-005.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601459/aquapure/catalog/aqp-pmp-005.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:13.644Z"
+  },
+  {
+    "sku": "AQP-PMP-006",
+    "category": "Pumps",
+    "localAsset": "assets/catalog/aqp-pmp-006.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601460/aquapure/catalog/aqp-pmp-006.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:14.359Z"
+  },
+  {
+    "sku": "AQP-PMP-007",
+    "category": "Pumps",
+    "localAsset": "assets/catalog/aqp-pmp-007.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601461/aquapure/catalog/aqp-pmp-007.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:15.465Z"
+  },
+  {
+    "sku": "AQP-PMP-008",
+    "category": "Pumps",
+    "localAsset": "assets/catalog/aqp-pmp-008.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601462/aquapure/catalog/aqp-pmp-008.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:16.182Z"
+  },
+  {
+    "sku": "AQP-PMP-009",
+    "category": "Pumps",
+    "localAsset": "assets/catalog/aqp-pmp-009.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601463/aquapure/catalog/aqp-pmp-009.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:16.965Z"
+  },
+  {
+    "sku": "AQP-PMP-010",
+    "category": "Pumps",
+    "localAsset": "assets/catalog/aqp-pmp-010.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601463/aquapure/catalog/aqp-pmp-010.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:17.795Z"
+  },
+  {
+    "sku": "AQP-FLT-002",
+    "category": "Filters",
+    "localAsset": "assets/catalog/aqp-flt-002.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601465/aquapure/catalog/aqp-flt-002.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:19.164Z"
+  },
+  {
+    "sku": "AQP-FLT-003",
+    "category": "Filters",
+    "localAsset": "assets/catalog/aqp-flt-003.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601466/aquapure/catalog/aqp-flt-003.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:19.836Z"
+  },
+  {
+    "sku": "AQP-FLT-004",
+    "category": "Filters",
+    "localAsset": "assets/catalog/aqp-flt-004.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601466/aquapure/catalog/aqp-flt-004.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:20.592Z"
+  },
+  {
+    "sku": "AQP-FLT-005",
+    "category": "Filters",
+    "localAsset": "assets/catalog/aqp-flt-005.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601467/aquapure/catalog/aqp-flt-005.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:21.331Z"
+  },
+  {
+    "sku": "AQP-FLT-006",
+    "category": "Filters",
+    "localAsset": "assets/catalog/aqp-flt-006.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601468/aquapure/catalog/aqp-flt-006.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:21.980Z"
+  },
+  {
+    "sku": "AQP-FLT-007",
+    "category": "Filters",
+    "localAsset": "assets/catalog/aqp-flt-007.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601468/aquapure/catalog/aqp-flt-007.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:22.632Z"
+  },
+  {
+    "sku": "AQP-FLT-008",
+    "category": "Filters",
+    "localAsset": "assets/catalog/aqp-flt-008.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601469/aquapure/catalog/aqp-flt-008.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:23.284Z"
+  },
+  {
+    "sku": "AQP-FLT-009",
+    "category": "Filters",
+    "localAsset": "assets/catalog/aqp-flt-009.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601470/aquapure/catalog/aqp-flt-009.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:24.076Z"
+  },
+  {
+    "sku": "AQP-FLT-010",
+    "category": "Filters",
+    "localAsset": "assets/catalog/aqp-flt-010.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601471/aquapure/catalog/aqp-flt-010.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:24.813Z"
+  },
+  {
+    "sku": "AQP-FLT-011",
+    "category": "Filters",
+    "localAsset": "assets/catalog/aqp-flt-011.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601471/aquapure/catalog/aqp-flt-011.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:26.175Z"
+  },
+  {
+    "sku": "AQP-FLT-012",
+    "category": "Filters",
+    "localAsset": "assets/catalog/aqp-flt-012.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601473/aquapure/catalog/aqp-flt-012.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:26.884Z"
+  },
+  {
+    "sku": "AQP-SPR-002",
+    "category": "Spares",
+    "localAsset": "assets/catalog/aqp-spr-002.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601474/aquapure/catalog/aqp-spr-002.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:28.420Z"
+  },
+  {
+    "sku": "AQP-SPR-003",
+    "category": "Spares",
+    "localAsset": "assets/catalog/aqp-spr-003.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601475/aquapure/catalog/aqp-spr-003.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:29.046Z"
+  },
+  {
+    "sku": "AQP-SPR-004",
+    "category": "Spares",
+    "localAsset": "assets/catalog/aqp-spr-004.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601476/aquapure/catalog/aqp-spr-004.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:29.758Z"
+  },
+  {
+    "sku": "AQP-SPR-005",
+    "category": "Spares",
+    "localAsset": "assets/catalog/aqp-spr-005.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601476/aquapure/catalog/aqp-spr-005.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:30.406Z"
+  },
+  {
+    "sku": "AQP-SPR-006",
+    "category": "Spares",
+    "localAsset": "assets/catalog/aqp-spr-006.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601477/aquapure/catalog/aqp-spr-006.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:31.196Z"
+  },
+  {
+    "sku": "AQP-SPR-007",
+    "category": "Spares",
+    "localAsset": "assets/catalog/aqp-spr-007.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601478/aquapure/catalog/aqp-spr-007.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:31.892Z"
+  },
+  {
+    "sku": "AQP-SPR-008",
+    "category": "Spares",
+    "localAsset": "assets/catalog/aqp-spr-008.jpg",
+    "cloudinaryUrl": "https://res.cloudinary.com/dbcgomz4l/image/upload/v1797601478/aquapure/catalog/aqp-spr-008.jpg",
+    "visualQaVerified": true,
+    "updatedAt": "2026-12-18T13:44:32.634Z"
+  }
+]
